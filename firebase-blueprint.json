@@ -1,0 +1,221 @@
+{
+  "entities": {
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public branding, WhatsApp contact, and delivery promise for Tafnoor Corner.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "whatsappDisplay": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "whatsappLink": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "deliveryText": { "type": "string", "maxLength": 160 },
+        "city": { "type": "string", "maxLength": 100 },
+        "lowStockThreshold": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "tagline", "whatsappDisplay", "whatsappLink", "deliveryText", "city"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Public product category for organizing the Tafnoor Corner storefront.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "name", "slug"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Public storefront product listing (strictly excludes supplier and cost price).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "categoryId": { "type": "integer" },
+        "categoryName": { "type": "string", "maxLength": 80 },
+        "categorySlug": { "type": "string", "maxLength": 80 },
+        "price": { "type": "integer" },
+        "discountPrice": { "type": "integer" },
+        "stock": { "type": "integer" },
+        "images": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "isSeasonalPick": { "type": "boolean" },
+        "limitedOfferEnabled": { "type": "boolean" },
+        "offerStart": { "type": "string", "maxLength": 40 },
+        "offerEnd": { "type": "string", "maxLength": 40 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "title", "slug", "categoryId", "price", "stock", "isActive"]
+    },
+    "AdminProductMeta": {
+      "title": "AdminProductMeta",
+      "description": "Private admin-only product metadata (supplier ID and wholesale cost price).",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "integer" },
+        "supplierId": { "type": "integer" },
+        "costPrice": { "type": "integer" },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["productId"]
+    },
+    "CustomerFeedback": {
+      "title": "CustomerFeedback",
+      "description": "Customer review/feedback. Public can submit with isApproved=false and read approved reviews only.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 60 },
+        "rating": { "type": "integer" },
+        "message": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "orderNumber": { "type": "string", "maxLength": 30 },
+        "isApproved": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["customerName", "rating", "message", "isApproved"]
+    },
+    "CustomerDemand": {
+      "title": "CustomerDemand",
+      "description": "Customer product request submitted from the Request page. Write-only for public; read/managed by admin.",
+      "type": "object",
+      "properties": {
+        "itemName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 80 },
+        "budgetPkr": { "type": "integer" },
+        "details": { "type": "string", "maxLength": 600 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["New", "Sourcing", "Added", "Closed"] },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["itemName", "customerName", "status"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Private admin-synced order record for permanent backup across container restarts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "orderNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "customerName": { "type": "string", "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 300 },
+        "city": { "type": "string", "maxLength": 80 },
+        "note": { "type": "string", "maxLength": 400 },
+        "subtotal": { "type": "integer" },
+        "discount": { "type": "integer" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "couponDiscount": { "type": "integer" },
+        "courierName": { "type": "string", "maxLength": 60 },
+        "trackingNumber": { "type": "string", "maxLength": 80 },
+        "total": { "type": "integer" },
+        "status": { "type": "string", "enum": ["New", "Confirmed", "Packed", "Out for Delivery", "Delivered", "Cancelled"] },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "orderNumber", "customerName", "total", "status"]
+    },
+    "SupplierRecord": {
+      "title": "SupplierRecord",
+      "description": "Private admin-only supplier record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 240 },
+        "itemsSupplied": { "type": "string", "maxLength": 300 },
+        "balanceOwed": { "type": "integer" },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "name"]
+    },
+    "CustomerRecord": {
+      "title": "CustomerRecord",
+      "description": "Private admin-only customer profile synced for permanent retention.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "phoneDisplay": { "type": "string", "maxLength": 30 },
+        "phoneNormalized": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 300 },
+        "city": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "name"]
+    },
+    "CouponRecord": {
+      "title": "CouponRecord",
+      "description": "Private admin-only promotional coupon backup.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "discountType": { "type": "string", "enum": ["fixed", "percent"] },
+        "discountValue": { "type": "integer" },
+        "minOrderPkr": { "type": "integer" },
+        "maxUses": { "type": "integer" },
+        "usedCount": { "type": "integer" },
+        "expiresAt": { "type": "string", "maxLength": 40 },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "code", "discountType", "discountValue", "isActive"]
+    }
+  },
+  "firestore": {
+    "/store_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Public storefront configuration."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Public catalog categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public active storefront products (no supplier/cost fields)."
+    },
+    "/admin_product_meta/{productId}": {
+      "schema": { "$ref": "#/entities/AdminProductMeta" },
+      "description": "Private wholesale cost price and supplier mappings."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/CustomerFeedback" },
+      "description": "Public customer feedback (approved read, pending create)."
+    },
+    "/demands/{demandId}": {
+      "schema": { "$ref": "#/entities/CustomerDemand" },
+      "description": "Customer product demand requests (write-only public, admin manage)."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Admin-only order backups."
+    },
+    "/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/SupplierRecord" },
+      "description": "Admin-only supplier directory."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/CustomerRecord" },
+      "description": "Admin-only customer directory."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/CouponRecord" },
+      "description": "Admin-only coupon rules."
+    }
+  }
+}

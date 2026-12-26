@@ -1,0 +1,6 @@
+{
+  "name": "Tafnoor Corner",
+  "description": "Tafnoor Corner: Ghar ki har zaroorat, ek jagah. Online store in Gujrat, Punjab, Pakistan for home items, daily-use essentials, problem solvers, and seasonal picks with free Cash on Delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

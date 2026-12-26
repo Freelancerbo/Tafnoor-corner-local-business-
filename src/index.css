@@ -1,0 +1,857 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plum-950: #220620;
+  --color-plum-900: #300B2E;
+  --color-plum-800: #461243;
+  --color-plum-700: #631F5F;
+  --color-plum-100: #F3E9F0;
+  --color-plum-50: #FAF5F8;
+
+  --color-rani-700: #9E1255;
+  --color-rani-600: #C2186A;
+  --color-rani-500: #D9267B;
+  --color-rani-100: #FCE6F0;
+
+  --color-brass-700: #8C6214;
+  --color-brass-600: #B88628;
+  --color-brass-500: #D4A24E;
+  --color-brass-400: #E7BF71;
+  --color-brass-100: #FAF0DB;
+
+  --color-marigold-600: #C97D06;
+  --color-marigold-500: #E5A032;
+  --color-marigold-400: #F1BD62;
+  --color-marigold-100: #FEF3D9;
+
+  --color-ivory: #FBF8F9;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--brand-canvas, #FBF8F9);
+    color: var(--brand-ink, #220620);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Flagship Storefront Theme Templates */
+:root,
+[data-store-theme='royal_atelier'] {
+  --brand-canvas: #FBF8F9;
+  --brand-surface: #FFFFFF;
+  --brand-soft: #F4ECF1;
+  --brand-ink: #220620;
+  --brand-deep: #1E051C;
+  --brand-deep-mid: #300B2E;
+  --brand-accent: #C2186A;
+  --brand-accent-hover: #9E1255;
+  --brand-accent-soft: #FCE6F0;
+  --brand-gold: #E7BF71;
+  --brand-gold-dark: #B88628;
+  --brand-border: rgba(48, 11, 46, 0.11);
+  --brand-hero-glow: rgba(194, 24, 106, 0.24);
+  --brand-hero-glow-2: rgba(212, 162, 78, 0.14);
+  --brand-radius-frame: 999px 999px 14px 14px;
+  --brand-radius-card: 999px 999px 18px 18px;
+}
+
+[data-store-theme='obsidian_gold'] {
+  --brand-canvas: #F6F5F2;
+  --brand-surface: #FFFFFF;
+  --brand-soft: #ECE9E2;
+  --brand-ink: #141418;
+  --brand-deep: #0E0E12;
+  --brand-deep-mid: #1D1D24;
+  --brand-accent: #B88835;
+  --brand-accent-hover: #966D26;
+  --brand-accent-soft: #F5ECD9;
+  --brand-gold: #E2C17A;
+  --brand-gold-dark: #9B7125;
+  --brand-border: rgba(20, 20, 24, 0.12);
+  --brand-hero-glow: rgba(200, 158, 76, 0.22);
+  --brand-hero-glow-2: rgba(255, 255, 255, 0.08);
+  --brand-radius-frame: 14px;
+  --brand-radius-card: 16px;
+}
+
+[data-store-theme='emerald_ivory'] {
+  --brand-canvas: #F4F8F6;
+  --brand-surface: #FFFFFF;
+  --brand-soft: #E5EFEA;
+  --brand-ink: #0A241E;
+  --brand-deep: #061D18;
+  --brand-deep-mid: #0F3A30;
+  --brand-accent: #136B56;
+  --brand-accent-hover: #0E5242;
+  --brand-accent-soft: #E0F2EC;
+  --brand-gold: #E6B85C;
+  --brand-gold-dark: #A97B1E;
+  --brand-border: rgba(10, 36, 30, 0.12);
+  --brand-hero-glow: rgba(230, 184, 92, 0.18);
+  --brand-hero-glow-2: rgba(19, 107, 86, 0.24);
+  --brand-radius-frame: 28px 28px 14px 14px;
+  --brand-radius-card: 30px 30px 18px 18px;
+}
+
+.theme-canvas {
+  background-color: var(--brand-canvas);
+  color: var(--brand-ink);
+  transition: background-color 320ms ease, color 320ms ease;
+}
+
+.theme-accent-btn {
+  background-color: var(--brand-accent);
+  color: #FFFFFF;
+  transition: background-color 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.theme-accent-btn:hover {
+  background-color: var(--brand-accent-hover);
+}
+.theme-accent-text {
+  color: var(--brand-accent);
+}
+.theme-gold-text {
+  color: var(--brand-gold);
+}
+.theme-deep-surface {
+  background-color: var(--brand-deep);
+}
+.theme-soft-band {
+  background-color: var(--brand-soft);
+}
+
+/* Signature architectural arch geometry (adapts live to selected flagship theme) */
+.arch-frame {
+  border-radius: var(--brand-radius-frame, 999px 999px 14px 14px);
+}
+
+.arch-card {
+  border-radius: var(--brand-radius-card, 999px 999px 18px 18px);
+}
+
+.hero-arch {
+  border-radius: var(--brand-radius-card, 999px 999px 18px 18px);
+}
+
+/* Subtle luxury silk-paper grain overlay (CSS-only, zero external fetch) */
+.atelier-grain {
+  background-image: radial-gradient(rgba(231, 191, 113, 0.08) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Delicate architectural arch hairline double-frame */
+.royal-arch-outline {
+  border-radius: var(--brand-radius-card, 999px 999px 22px 22px);
+  border: 1px solid rgba(231, 191, 113, 0.3);
+}
+
+/* Smooth flagship nocturnal surface lighting (theme-aware) */
+.royal-hero-surface {
+  background-color: var(--brand-deep, #220620);
+  background-image:
+    radial-gradient(ellipse 68% 72% at 78% 36%, var(--brand-hero-glow, rgba(194, 24, 106, 0.22)) 0%, rgba(184, 134, 40, 0.08) 42%, transparent 72%),
+    radial-gradient(ellipse 52% 60% at 14% 82%, var(--brand-hero-glow-2, rgba(212, 162, 78, 0.14)) 0%, transparent 66%),
+    linear-gradient(155deg, var(--brand-deep, #1E051C) 0%, var(--brand-deep-mid, #300B2E) 52%, var(--brand-deep, #240722) 100%);
+  transition: background-color 360ms ease;
+}
+
+/* Smooth fade-in-up settle (compositor-only) */
+@keyframes settleUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-settle {
+  animation: settleUp 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Soft crossfade for hero showcase swaps */
+@keyframes showcaseFade {
+  from {
+    opacity: 0.25;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-showcase-fade {
+  animation: showcaseFade 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Crisp page transition when switching storefront views */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Modal pop-in */
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle interactive nav underline */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1.5px;
+  background-color: var(--brand-accent, #C2186A);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active='true']::after {
+  transform: scaleX(1);
+}
+
+/* Subtle drawer slide-in (right & left) */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer {
+  animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-left {
+  animation: slideInLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-backdrop-fade {
+  animation: backdropFade 0.22s ease-out both;
+}
+
+/* Animated 3-line menu toggle morphing smoothly into X */
+.hamburger-bar {
+  display: block;
+  width: 18px;
+  height: 1.8px;
+  border-radius: 999px;
+  background-color: currentColor;
+  transform-origin: center;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+}
+
+/* Tactile card hover lift */
+.card-lift {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(34, 6, 32, 0.08);
+}
+
+/* Hide scrollbars on horizontal strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth accordion body animation */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.accordion-content[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Word-by-word animated banner typography */
+@keyframes wordPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-word-pop {
+  animation: wordPopIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes caretBlink {
+  0%, 45% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.15;
+  }
+}
+
+.animate-caret-blink {
+  animation: caretBlink 0.9s ease-in-out infinite;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.text-shimmer-gold {
+  background: linear-gradient(96deg, #E7BF71 0%, #FFF4D6 36%, #F29AC2 68%, #E7BF71 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerSweep 6s ease-in-out infinite;
+}
+
+.text-shimmer-plum {
+  background: linear-gradient(96deg, #300B2E 0%, #C2186A 50%, #B88628 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerSweep 6s ease-in-out infinite;
+}
+
+/* Typing dots for AI Shopping Assistant */
+@keyframes typingBounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.animate-typing-dot {
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+
+/* Slim non-sticky announcement marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Scroll progress hairline */
+.scroll-progress-bar {
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Compositor-only scroll reveal choreography */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 580ms cubic-bezier(0.16, 1, 0.3, 1), transform 580ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle Ken Burns cinematic pan for hero spotlight photography */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.0);
+  }
+  50% {
+    transform: scale(1.055);
+  }
+  100% {
+    transform: scale(1.0);
+  }
+}
+.animate-ken-burns {
+  animation: kenBurnsSlow 18s ease-in-out infinite;
+}
+
+/* Elastic bounce for Bag counter when item is added */
+@keyframes bagPop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.16);
+  }
+  70% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-bag-pop {
+  animation: bagPop 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Checkout animated slide progress bar */
+@keyframes progressGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.animate-hero-progress {
+  transform-origin: left center;
+  animation: progressGrow 5.5s linear infinite;
+}
+
+/* Celebratory SVG Checkmark stroke draw on Order Confirmed */
+@keyframes drawCheck {
+  from {
+    stroke-dashoffset: 60;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.checkmark-draw {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: drawCheck 560ms 120ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes successRingPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-success-ring {
+  animation: successRingPop 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Delicate celebratory confetti burst on Order Confirmed */
+@keyframes confettiDrop {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--cx, 24px), var(--cy, 90px), 0) rotate(260deg) scale(0.6);
+  }
+}
+.confetti-piece {
+  position: absolute;
+  width: 7px;
+  height: 11px;
+  border-radius: 2px;
+  animation: confettiDrop 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+/* Luxury Touch, Click & Cursor Micro-Motion Layer */
+.cursor-aura-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 240px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--brand-accent, #C2186A) 13%, transparent) 0%,
+    color-mix(in srgb, var(--brand-gold, #E7BF71) 9%, transparent) 38%,
+    transparent 72%
+  );
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 280ms ease;
+}
+
+.touch-burst-root {
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+}
+
+@keyframes touchRingExpand {
+  0% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.9);
+  }
+}
+
+.touch-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--brand-gold, #E7BF71);
+  animation: touchRingExpand 540ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.touch-ring-btn {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--brand-accent, #C2186A);
+}
+
+@keyframes touchMoteBurst {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(-50%, -50%, 0) scale(1) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% + var(--mx, 20px)), calc(-50% + var(--my, -20px)), 0) scale(0.2) rotate(135deg);
+  }
+}
+
+.touch-mote {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 1.5px;
+  animation: touchMoteBurst 580ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.touch-mote-accent {
+  background-color: var(--brand-accent, #C2186A);
+}
+
+.touch-mote-gold {
+  background-color: var(--brand-gold, #E7BF71);
+}
+
+@keyframes trailDotFade {
+  0% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.15);
+  }
+}
+
+.touch-trail-dot {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    var(--brand-gold, #E7BF71) 0%,
+    var(--brand-accent, #C2186A) 65%,
+    transparent 100%
+  );
+  animation: trailDotFade 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Tactile Spring Press & Luxury Hover Sheen on Storefront Buttons */
+[data-store-theme] button:not(:disabled),
+[data-store-theme] a {
+  transition-property: transform, opacity, background-color, border-color, color, box-shadow;
+  transition-duration: 190ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-store-theme] button:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.royal-btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.royal-btn-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.royal-btn-sheen:hover::after {
+  transform: translateX(340%) skewX(-18deg);
+}
+
+/* Specular hover glint on category & showcase cards */
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.16) 48%,
+    transparent 76%
+  );
+  transform: translateX(-115%);
+  transition: transform 760ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card-sheen:hover::before {
+  transform: translateX(115%);
+}
+
+/* Hero Ambient Floating Glow Orbs (GPU compositor-only) */
+@keyframes floatDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -20px, 0) scale(1.08);
+  }
+}
+
+@keyframes floatDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 18px, 0) scale(0.94);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.hero-orb-a {
+  animation: floatDriftA 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-orb-b {
+  animation: floatDriftB 13s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.8s ease-in-out infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-settle,
+  .animate-showcase-fade,
+  .animate-page-enter,
+  .animate-modal-pop,
+  .animate-drawer,
+  .animate-drawer-left,
+  .animate-backdrop-fade,
+  .animate-word-pop,
+  .animate-caret-blink,
+  .animate-typing-dot,
+  .marquee-track,
+  .text-shimmer-gold,
+  .text-shimmer-plum,
+  .animate-ken-burns,
+  .animate-bag-pop,
+  .animate-hero-progress,
+  .checkmark-draw,
+  .animate-success-ring,
+  .confetti-piece,
+  .touch-ring,
+  .touch-mote,
+  .touch-trail-dot,
+  .hero-orb-a,
+  .hero-orb-b,
+  .animate-float-gentle {
+    animation: none !important;
+  }
+  .cursor-aura-glow,
+  .touch-burst-root,
+  .touch-trail-dot {
+    display: none !important;
+  }
+  .checkmark-draw {
+    stroke-dashoffset: 0;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .text-shimmer-gold {
+    color: #E7BF71;
+    background: none;
+  }
+  .text-shimmer-plum {
+    color: #C2186A;
+    background: none;
+  }
+  .card-lift,
+  .nav-link-underline::after,
+  .accordion-content,
+  .hamburger-bar,
+  .royal-btn-sheen::after,
+  .card-sheen::before,
+  [data-store-theme] button:not(:disabled),
+  [data-store-theme] a {
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Clean packing slip printing without popups */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #tafnoor-print-slip,
+  #tafnoor-print-slip * {
+    visibility: visible;
+  }
+  #tafnoor-print-slip {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 24px;
+    background: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
